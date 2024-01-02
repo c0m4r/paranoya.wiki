@@ -1,1 +1,2 @@
-Welcome to the Loki-daemonized wiki!
+* [README](https://github.com/c0m4r/Loki-daemonized/blob/main/README.md)
+* [Loki‐daemonized in chroot](https://github.com/c0m4r/Loki-daemonized/wiki/Loki%E2%80%90daemonized-in-chroot)
