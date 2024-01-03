@@ -19,6 +19,7 @@ chroot /root/void
 Inside chroot continue the installation as follows:
 
 ```bash
+xbps-install -Syu
 xbps-install -u xbps
 xbps-install -Syu
 xbps-install -Sy bash curl git python3 python3-devel python3-pip python3-virtualenv openssl-devel gcc wget
