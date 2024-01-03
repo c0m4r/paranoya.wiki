@@ -39,8 +39,8 @@ exit
 Now mount a directory you want to scan, f.e. a /home directory.
 
 ```bash
-mount -o bind /home /root/alpine/opt/Loki-daemonized/scan
-chroot /root/alpine
+mount -o bind /home /root/void/opt/Loki-daemonized/scan
+chroot /root/void
 ```
 
 Back in the chroot you should be able to scan the directory now
