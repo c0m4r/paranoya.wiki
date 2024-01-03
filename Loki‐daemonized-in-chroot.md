@@ -46,7 +46,7 @@ chroot /root/void
 Back in the chroot you should be able to scan the directory now
 
 ```bash
-cd Loki-daemonized
+cd opt/Loki-daemonized
 . bin/activate
 bin/python3 loki.py --noprocscan --nolog --intense --force -p scan
 ```
