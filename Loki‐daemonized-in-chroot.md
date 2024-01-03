@@ -1,6 +1,6 @@
 For older systems, apart from docker, you can use chroot to deploy Loki-daemonized.
 
-In this example I use Void Linux.
+In this example I use Void Linux as a "guest" OS. This was tested on Ubuntu 14, but should work for any distro.
 
 First create a directory, in which we are going to deploy a chroot. Download Void rootfs and unpack it inside the directory, then mount /dev and proc, copy resolv.conf and chroot into the Linux Void.
 
