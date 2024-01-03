@@ -28,7 +28,6 @@ cd /opt
 git clone https://github.com/c0m4r/Loki-daemonized.git
 cd Loki-daemonized
 python3 -m venv .
-cd Loki-daemonized
 . bin/activate
 bin/pip3 install -r requirements.txt
 bin/python3 ./loki-upgrader.py --sigsonly --nolog
