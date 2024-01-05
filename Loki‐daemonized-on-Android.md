@@ -27,9 +27,9 @@ python3 loki.py --nolog --intense --force -p ./test
 
 Make sure to keep `--force` as it won't work without it inside Termux.
 
-On non-rooted devices your filesystem access is limited. You can only access some of the files, provided by ~/storage/* symlinks.
+On non-rooted devices your filesystem access is limited. You can only access some of the files, provided by ~/storage link inside Termux.
 
-Make sure to point Loki to directories or files directly behind a symlink, followed by a trailing slash.
+Make sure to point Loki to directories or files directly behind it, followed by a trailing slash.
 
 For example `-p ~/storage` won't work, but `-p ~/storage/shared/` will.
 
