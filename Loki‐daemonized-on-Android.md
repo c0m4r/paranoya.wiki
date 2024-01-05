@@ -3,7 +3,6 @@
 3. Upgrade Termux and install required packages
 
 ```
-export DEBIAN_FRONTEND=noninteractive
 pkg upgrade -y
 pkg install -y python git
 ```
