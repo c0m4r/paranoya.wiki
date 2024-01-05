@@ -23,6 +23,7 @@ python3 -m venv .
 pip3 install -r requirements.txt
 ./loki-upgrader.py --sigsonly --nolog
 python3 loki.py --nolog --intense --force -p ./test
+deactivate
 ```
 
 Make sure to keep `--force` as it won't work without it inside Termux.
