@@ -3,8 +3,9 @@
 3. Upgrade Termux and install required packages
 
 ```
-pkg upgrade
-pkg install python git
+export DEBIAN_FRONTEND=noninteractive
+pkg -y upgrade
+pkg -y install python git
 ```
 
 4. [Storage setup](https://wiki.termux.com/wiki/Termux-setup-storage)
