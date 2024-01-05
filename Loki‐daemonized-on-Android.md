@@ -4,8 +4,8 @@
 
 ```
 export DEBIAN_FRONTEND=noninteractive
-pkg -y upgrade
-pkg -y install python git
+pkg upgrade -y
+pkg install -y python git
 ```
 
 4. [Storage setup](https://wiki.termux.com/wiki/Termux-setup-storage)
