@@ -32,3 +32,9 @@ On non-rooted devices your filesystem access is limited. You can only access som
 Make sure to point Loki to directories or files directly behind a symlink, followed by a trailing slash.
 
 For example `-p ~/storage` won't work, but `-p ~/storage/shared/` will.
+
+For example to scan downloads:
+
+```
+bin/python3 loki.py --nolog --intense --force -p ~/storage/downloads/
+```
