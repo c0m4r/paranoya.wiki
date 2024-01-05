@@ -1,21 +1,15 @@
 1. Install [F-Droid](https://f-droid.org/)
 2. Install [Termux](https://termux.dev/) from [F-Droid store](https://f-droid.org/packages/com.termux/)
 3. Upgrade Termux and install required packages
+4. [Set up storage](https://wiki.termux.com/wiki/Termux-setup-storage)
+5. Download and set up Loki
+
+For convenience you can just copy this set of commands and paste it into the terminal (hold your finger on terminal and hit paste).
 
 ```
 pkg upgrade -y
 pkg install -y python git
-```
-
-4. [Storage setup](https://wiki.termux.com/wiki/Termux-setup-storage)
-
-```
 termux-setup-storage
-```
-
-5. Download Loki
-
-```
 git clone https://github.com/c0m4r/Loki-daemonized.git
 cd Loki-daemonized
 python3 -m venv .
