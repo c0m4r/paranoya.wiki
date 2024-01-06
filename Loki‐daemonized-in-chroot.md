@@ -28,6 +28,7 @@ git clone https://github.com/c0m4r/Loki-daemonized.git
 cd Loki-daemonized
 python3 -m venv .
 . bin/activate
+bin/pip3 install --upgrade pip setuptools wheel
 bin/pip3 install -r requirements.txt
 bin/python3 ./loki-upgrader.py --sigsonly --nolog
 bin/python3 loki.py --noprocscan --nolog --intense --force -p ./test # just to test if it works
