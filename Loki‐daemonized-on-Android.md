@@ -39,8 +39,4 @@ bin/python3 loki.py --nolog --intense --force -p ~/storage/downloads/
 
 ## Screenshots
 
-<div align="center">
-
 ![image](https://github.com/c0m4r/Loki-daemonized/assets/6292788/6ab5ad33-5cb9-41c3-bd96-61c79ac5be67) ![image](https://github.com/c0m4r/Loki-daemonized/assets/6292788/82a4ae19-a8ef-4a3f-95b4-c5b100857c4f)
-
-</div>
