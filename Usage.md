@@ -7,7 +7,15 @@
 ### Loki (daemonized)
 
 ```
-usage: loki.py [options]
+usage: loki.py [-h] [-p path] [-s kilobyte] [-l LOGFILE] [-a alert-level] [-w warning-level]
+               [-n notice-level] [-d] [--pidfile PIDFILE] [--listen-host LISTEN_HOST]
+               [--listen-port LISTEN_PORT] [--auth AUTH]
+               [--disable-yara-files DISABLE_YARA_FILES] [--alldrives] [--printall]
+               [--allreasons] [--noprocscan] [--nofilescan] [--scriptanalysis] [--rootkit]
+               [--noindicator] [--dontwait] [--intense] [--csv] [--onlyrelevant] [--nolog]
+               [--update] [--debug] [--maxworkingset MAXWORKINGSET] [--logfolder log-folder]
+               [--python PYTHON] [--nolisten] [--excludeprocess EXCLUDEPROCESS] [--force]
+               [--version]
 
 Loki - Simple IOC Scanner
 
@@ -15,10 +23,7 @@ options:
   -h, --help            show this help message and exit
   -p path               Path to scan
   -s kilobyte           Maximum file size to check in KB (default 5000 KB)
-  -l log-file           Log file
-  -r remote-loghost     Remote syslog system
-  -t remote-syslog-port
-                        Remote syslog port
+  -l LOGFILE, --logfile LOGFILE
   -a alert-level        Alert score
   -w warning-level      Warning score
   -n notice-level       Notice score
@@ -48,14 +53,15 @@ options:
   --debug               Debug output
   --maxworkingset MAXWORKINGSET
                         Maximum working set size of processes to scan (in MB, default 100 MB)
-  --syslogtcp           Use TCP instead of UDP for syslog logging
   --logfolder log-folder
                         Folder to use for logging when log file is not specified
   --python PYTHON       Override default python path
   --nolisten            Dot not show listening connections
   --excludeprocess EXCLUDEPROCESS
-                        Specify an executable name to exclude from scans, can be used multiple times
-  --force               Force the scan on a certain folder (even if excluded with hard exclude in LOKI's code
+                        Specify an executable name to exclude from scans, can be used multiple
+                        times
+  --force               Force the scan on a certain folder (even if excluded with hard exclude in
+                        LOKI's code
   --version             Shows welcome text and version of loki, then exit
 ```
 
@@ -63,6 +69,8 @@ options:
 
 ```
 usage: client.py [-h] [-p PATH] [--host HOST] [--port PORT] [--auth AUTHKEY] [--check]
+
+Loki - Client
 
 options:
   -h, --help      show this help message and exit
@@ -77,6 +85,8 @@ options:
 
 ```
 usage: upgrader.py [-h] [--sigsonly] [--progonly] [--debug] [--force]
+
+Loki - Upgrader
 
 options:
   -h, --help  show this help message and exit
