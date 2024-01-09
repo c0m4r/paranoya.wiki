@@ -1,5 +1,3 @@
-# Loki‐daemonized on Android
-
 ## Installation
 
 1. Install [F-Droid](https://f-droid.org/)
