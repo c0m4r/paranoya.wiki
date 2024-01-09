@@ -62,7 +62,7 @@ options:
 ### Loki Client
 
 ```
-usage: loki-client.py [-h] [-p PATH] [--host HOST] [--port PORT] [--auth AUTHKEY] [--check]
+usage: client.py [-h] [-p PATH] [--host HOST] [--port PORT] [--auth AUTHKEY] [--check]
 
 Loki - Client
 
@@ -78,16 +78,14 @@ options:
 ### Loki Upgrader
 
 ```
-usage: loki-upgrader.py [-h] [-l log-file] [--sigsonly] [--progonly] [--nolog] [--debug] [--clean]
+usage: upgrader.py [-h] [--sigsonly] [--progonly] [--debug] [--force]
 
 Loki - Upgrader
 
 options:
-  -h, --help   show this help message and exit
-  -l log-file  Log file
-  --sigsonly   Update the signatures only
-  --progonly   Update the program files only
-  --nolog      Don't write a local log file
-  --debug      Debug output
-  --clean      Clean up the signature directory and get a fresh set
+  -h, --help  show this help message and exit
+  --sigsonly  Update the signatures only
+  --progonly  Update the program files only
+  --debug     Debug output
+  --force     Force signature update
 ```
