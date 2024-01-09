@@ -4,7 +4,7 @@
 * [Client](#Loki-Client)
 * [Upgrader](#Loki-Upgrader)
 
-### Loki-daemonized
+### Loki (daemonized)
 
 ```
 usage: loki.py [options]
@@ -59,12 +59,10 @@ options:
   --version             Shows welcome text and version of loki, then exit
 ```
 
-### Loki Client
+### Client
 
 ```
 usage: client.py [-h] [-p PATH] [--host HOST] [--port PORT] [--auth AUTHKEY] [--check]
-
-Loki - Client
 
 options:
   -h, --help      show this help message and exit
@@ -75,12 +73,10 @@ options:
   --check         Check if path exists before it is sent (default: False)
 ```
 
-### Loki Upgrader
+### Upgrader
 
 ```
 usage: upgrader.py [-h] [--sigsonly] [--progonly] [--debug] [--force]
-
-Loki - Upgrader
 
 options:
   -h, --help  show this help message and exit
