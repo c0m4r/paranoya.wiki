@@ -30,7 +30,7 @@ python3 -m venv .
 . bin/activate
 bin/pip3 install --upgrade pip setuptools wheel
 bin/pip3 install -r requirements.txt
-bin/python3 ./loki-upgrader.py --sigsonly --nolog
+bin/python3 ./upgrader.py --sigsonly
 bin/python3 loki.py --noprocscan --nolog --intense --force -p ./test # just to test if it works
 mkdir scan
 exit
