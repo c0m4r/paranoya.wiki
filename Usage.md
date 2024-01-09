@@ -1,8 +1,8 @@
 ## Usage
 
 * [Loki (daemonized)](#Loki-daemonized)
-* [Client](#Loki-Client)
-* [Upgrader](#Loki-Upgrader)
+* [Client](#Client)
+* [Upgrader](#Upgrader)
 
 ### Loki (daemonized)
 
