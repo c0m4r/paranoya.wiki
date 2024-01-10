@@ -16,10 +16,9 @@ git clone https://github.com/c0m4r/Loki-daemonized.git
 cd Loki-daemonized
 python3 -m venv .
 . bin/activate
-pip3 install --upgrade pip setuptools wheel
-pip3 install -r requirements.txt
-./upgrader.py --sigsonly
-python3 loki.py --nolog --intense --force -p ./test
+python3 -m pip install --upgrade pip setuptools wheel
+python3 -m pip install -r requirements.txt
+./loki.py --nolog --intense --force -p ./test
 deactivate
 ```
 
