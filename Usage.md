@@ -3,6 +3,7 @@
 * [Loki (daemonized)](#Loki-daemonized)
 * [Client](#Client)
 * [Upgrader](#Upgrader)
+* [Build](#Build)
 
 ### Loki (daemonized)
 
@@ -94,4 +95,15 @@ options:
   --progonly  Update the program files only
   --debug     Debug output
   --force     Force signature update
+```
+
+### Build
+
+```
+Usage: ./build.sh [options]
+
+--with-addons        Include addons
+--with-signatures    Include signature-base
+--with-source        Include source .py files
+--with-test          Include test samples
 ```
