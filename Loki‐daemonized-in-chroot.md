@@ -28,10 +28,10 @@ git clone https://github.com/c0m4r/Loki-daemonized.git
 cd Loki-daemonized
 python3 -m venv .
 . bin/activate
-bin/pip3 install --upgrade pip setuptools wheel
-bin/pip3 install -r requirements.txt
-bin/python3 ./upgrader.py --sigsonly
-bin/python3 loki.py --nolog --intense --force -p ./test # just to test if it works
+python3 -m pip install --upgrade pip setuptools wheel
+python3 -m pip install -r requirements.txt
+./upgrader.py --sigsonly
+./loki.py --nolog --intense --force -p ./test # just to test if it works
 mkdir scan
 exit
 ```
@@ -48,5 +48,5 @@ Back in the chroot you should be able to scan the directory now
 ```bash
 cd opt/Loki-daemonized
 . bin/activate
-bin/python3 loki.py --noprocscan --nolog --intense --force -p scan
+./loki.py --noprocscan --nolog --intense --force -p scan
 ```
