@@ -12,7 +12,7 @@ usage: loki.py [-h] [-p path] [-s kilobyte] [-l LOGFILE] [-a alert-level] [-w wa
                [--listen-port LISTEN_PORT] [--auth AUTH]
                [--disable-yara-files DISABLE_YARA_FILES] [--alldrives] [--printall]
                [--allreasons] [--noprocscan] [--nofilescan] [--scriptanalysis] [--rootkit]
-               [--noindicator] [--dontwait] [--intense] [--csv] [--onlyrelevant] [--nolog]
+               [--noindicator] [--dontwait] [--intense] [--csv] [--silent] [--nolog]
                [--update] [--debug] [--maxworkingset MAXWORKINGSET] [--logfolder log-folder]
                [--python PYTHON] [--nolisten] [--excludeprocess EXCLUDEPROCESS] [--force]
                [--version]
@@ -47,7 +47,7 @@ options:
   --dontwait            Do not wait on exit
   --intense             Intense scan mode (also scan unknown file types and all extensions)
   --csv                 Write CSV log format to STDOUT (machine processing)
-  --onlyrelevant        Only print warnings or alerts
+  --silent        Only print warnings or alerts
   --nolog               Don't write a local log file
   --update              Update the signatures from the "signature-base" sub repository
   --debug               Debug output
