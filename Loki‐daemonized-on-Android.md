@@ -14,12 +14,8 @@ pkg install -y python git
 termux-setup-storage
 git clone https://github.com/c0m4r/Loki-daemonized.git
 cd Loki-daemonized
-python3 -m venv .
-. bin/activate
-python3 -m pip install --upgrade pip setuptools wheel
-python3 -m pip install -r requirements.txt
+./deploy.sh
 ./loki.py --nolog --intense --force -p ./test
-deactivate
 ```
 
 Make sure to keep `--force` as it won't work without it inside Termux.
