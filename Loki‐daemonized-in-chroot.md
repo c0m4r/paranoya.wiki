@@ -61,8 +61,8 @@ rm -r void
 Get bootstrap tarball from one of the mirrors listed at https://archlinux.org/download/
 
 ```bash
-mkdir /root/arch
-cd /root/arch
+mkdir arch
+cd arch
 wget https://geo.mirror.pkgbuild.com/iso/2024.01.01/archlinux-bootstrap-x86_64.tar.gz
 tar -xzf archlinux-bootstrap-x86_64.tar.gz --numeric-owner
 sudo mount --bind root.x86_64 root.x86_64
@@ -107,6 +107,6 @@ cd opt/Loki-daemonized
 Cleanup:
 
 ```bash
-umount -l arch
-rm -r arch
+umount -l root.x86_64
+rm -r root.x86_64
 ```
