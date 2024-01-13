@@ -7,15 +7,16 @@ In this example I use Void Linux as a "guest" OS. This was tested on Ubuntu 14, 
 First create a directory, in which we are going to deploy a chroot. Download Void rootfs and unpack it inside the directory, then mount /dev and proc, copy resolv.conf and chroot into the Linux Void.
 
 ```bash
-mkdir -p /root/void
-cd /root/void
+mkdir void
+cd void
 wget https://repo-default.voidlinux.org/live/current/void-x86_64-ROOTFS-20230628.tar.xz
 tar xvf void-x86_64-ROOTFS-20230628.tar.xz
 rm void-x86_64-ROOTFS-20230628.tar.xz
-mount -o bind /dev dev
-mount -t proc none proc
+sudo mount -o bind /dev dev
+sudo mount -t proc none proc
 cp /etc/resolv.conf etc/
-chroot /root/void
+cd ..
+sudo chroot void
 ```
 
 Inside chroot continue the installation as follows:
@@ -37,8 +38,8 @@ exit
 Now mount a directory you want to scan, f.e. a /home directory.
 
 ```bash
-mount -o bind /home /root/void/opt/Loki-daemonized/scan
-chroot /root/void
+sudo mount -o bind /home void/opt/Loki-daemonized/scan
+sudo chroot void
 ```
 
 Back in the chroot you should be able to scan the directory now
@@ -46,6 +47,13 @@ Back in the chroot you should be able to scan the directory now
 ```bash
 cd opt/Loki-daemonized
 ./loki.py --noprocscan --nolog --intense --force -p scan
+```
+
+Cleanup:
+
+```bash
+umount -l void
+rm -r void
 ```
 
 ## Chroot using Arch Linux bootstrap
@@ -94,4 +102,11 @@ Back in the chroot you should be able to scan the directory now
 ```bash
 cd opt/Loki-daemonized
 ./loki.py -p scan
+```
+
+Cleanup:
+
+```bash
+umount -l arch
+rm -r arch
 ```
