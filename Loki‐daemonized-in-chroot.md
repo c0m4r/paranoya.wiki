@@ -65,6 +65,7 @@ mkdir arch
 cd arch
 wget https://geo.mirror.pkgbuild.com/iso/2024.01.01/archlinux-bootstrap-x86_64.tar.gz
 tar -xzf archlinux-bootstrap-x86_64.tar.gz --numeric-owner
+rm archlinux-bootstrap-x86_64.tar.gz
 sudo mount --bind root.x86_64 root.x86_64
 cp /etc/resolv.conf root.x86_64/etc/
 sudo mount -o bind /dev root.x86_64/dev
