@@ -60,7 +60,7 @@ Cleanup:
 sudo umount void/opt/Loki-daemonized/scan
 sudo umount -l void/dev
 sudo umount -l void/proc
-rm -d void/dev && rm -d void/proc && sudo rm -rv void
+rm -df void/dev && rm -df void/proc && sudo rm -rv void
 ```
 
 ## Chroot using Arch Linux bootstrap
@@ -121,7 +121,7 @@ sudo umount root.x86_64/opt/Loki-daemonized/scan
 sudo umount -l root.x86_64/dev
 sudo umount -l root.x86_64/proc
 sudo umount root.x86_64
-rm -d root.x86_64/dev && rm -d root.x86_64/proc && sudo rm -rv root.x86_64
+rm -df root.x86_64/dev && rm -df root.x86_64/proc && sudo rm -rv root.x86_64
 ```
 
 ## Chroot using Alpine Linux mini root filesystem
