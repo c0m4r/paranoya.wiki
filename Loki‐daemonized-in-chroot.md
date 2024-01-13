@@ -55,14 +55,13 @@ Get bootstrap tarball from one of the mirrors listed at https://archlinux.org/do
 ```bash
 mkdir /root/arch
 cd /root/arch
-wget https://mirror.digitalnova.at/archlinux/iso/2024.01.01/archlinux-bootstrap-2024.01.01-x86_64.tar.gz
-tar xzf archlinux-bootstrap-2024.01.01-x86_64.tar.gz --numeric-owner
-mount --bind /root/arch/root.x86_64 /root/arch/root.x86_64
-cd /root/arch/root.x86_64
-cp /etc/resolv.conf etc/
-mount -o bind /dev dev
-mount -t proc none proc
-chroot /root/arch/root.x86_64
+wget https://geo.mirror.pkgbuild.com/iso/2024.01.01/archlinux-bootstrap-x86_64.tar.gz
+tar -xzf archlinux-bootstrap-x86_64.tar.gz --numeric-owner
+sudo mount --bind root.x86_64 root.x86_64
+cp /etc/resolv.conf root.x86_64/etc/
+sudo mount -o bind /dev root.x86_64/dev
+sudo mount -t proc none root.x86_64/proc
+sudo chroot root.x86_64
 ```
 
 Inside chroot:
@@ -70,13 +69,15 @@ Inside chroot:
 ```bash
 pacman-key --init
 pacman-key --populate
+grep Server /etc/pacman.d/mirrorlist | head -n 1 | sed 's/\#//g;' > /etc/pacman.d/mirrorlist.tmp
+mv /etc/pacman.d/mirrorlist.tmp /etc/pacman.d/mirrorlist
 pacman -Syyu --noconfirm
 pacman -S bash gcc git python3 python-devtools python-pip --noconfirm
 cd /opt
 git clone https://github.com/c0m4r/Loki-daemonized.git
 cd Loki-daemonized
 ./deploy.sh
-./loki.py --nolog --intense --force -p ./test # just to test if it works
+./loki.py -p ./test
 mkdir scan
 exit
 ```
@@ -84,13 +85,13 @@ exit
 Now mount a directory you want to scan, f.e. a /home directory.
 
 ```bash
-mount -o bind /home /root/arch/root.x86_64/opt/Loki-daemonized/scan
-chroot /root/arch/root.x86_64
+sudo mount -o bind /home root.x86_64/opt/Loki-daemonized/scan
+sudo chroot root.x86_64
 ```
 
 Back in the chroot you should be able to scan the directory now
 
 ```bash
 cd opt/Loki-daemonized
-./loki.py --noprocscan --nolog --intense --force -p scan
+./loki.py -p scan
 ```
