@@ -1,6 +1,6 @@
 For older systems, apart from docker or flatpak, you can use chroot to deploy Loki-daemonized.
 
-## Chroot using Void Linux
+## Chroot using Void Linux rootfs
 
 In this example I use Void Linux as a "guest" OS. This was tested on Ubuntu 14, but should work for any distro.
 
@@ -48,7 +48,7 @@ cd opt/Loki-daemonized
 ./loki.py --noprocscan --nolog --intense --force -p scan
 ```
 
-## Chroot using Arch Linux
+## Chroot using Arch Linux bootstrap
 
 Get bootstrap tarball from one of the mirrors listed at https://archlinux.org/download/
 
