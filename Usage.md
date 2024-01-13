@@ -10,13 +10,12 @@
 ```
 usage: loki.py [-h] [-p path] [-s kilobyte] [-l LOGFILE] [-a alert-level] [-w warning-level]
                [-n notice-level] [-d] [--pidfile PIDFILE] [--listen-host LISTEN_HOST]
-               [--listen-port LISTEN_PORT] [--auth AUTH]
-               [--disable-yara-files DISABLE_YARA_FILES] [--alldrives] [--printall]
-               [--allreasons] [--noprocscan] [--nofilescan] [--scriptanalysis] [--rootkit]
-               [--noindicator] [--intense] [--csv] [--silent] [--nolog] [--update]
-               [--debug] [--maxworkingset MAXWORKINGSET] [--logfolder log-folder]
-               [--python PYTHON] [--nolisten] [--excludeprocess EXCLUDEPROCESS] [--force]
-               [--version]
+               [--listen-port LISTEN_PORT] [--auth AUTH] [--disable-yara-files DISABLE_YARA_FILES]
+               [--alldrives] [--printall] [--allreasons] [--noprocscan] [--nofilescan] [--scriptanalysis]
+               [--rootkit] [--noindicator] [--dontwait] [--intense] [--csv] [--silent] [--nolog]
+               [--update] [--debug] [--maxworkingset MAXWORKINGSET] [--logfolder log-folder]
+               [--python PYTHON] [--nolisten] [--excludeprocess EXCLUDEPROCESS] [--force] [--version]
+               [--progress] [--followlinks] [--custom CUSTOM]
 
 Loki - Simple IOC Scanner
 
@@ -45,9 +44,10 @@ options:
   --scriptanalysis      Statistical analysis for scripts to detect obfuscated code (beta)
   --rootkit             Skip the rootkit check
   --noindicator         Do not show a progress indicator
+  --dontwait            Do not wait on exit
   --intense             Intense scan mode (also scan unknown file types and all extensions)
   --csv                 Write CSV log format to STDOUT (machine processing)
-  --silent        Only print warnings or alerts
+  --silent              Only print warnings or alerts
   --nolog               Don't write a local log file
   --update              Update the signatures from the "signature-base" sub repository
   --debug               Debug output
@@ -58,11 +58,14 @@ options:
   --python PYTHON       Override default python path
   --nolisten            Dot not show listening connections
   --excludeprocess EXCLUDEPROCESS
-                        Specify an executable name to exclude from scans, can be used multiple
-                        times
-  --force               Force the scan on a certain folder (even if excluded with hard exclude in
-                        LOKI's code
+                        Specify an executable name to exclude from scans, can be used multiple times
+  --force               Force the scan on a certain folder (even if excluded with hard exclude in LOKI's
+                        code
   --version             Shows welcome text and version of loki, then exit
+  --progress            Show a progress bar (experimental)
+  --followlinks         Force Loki to follow symlinks (be aware: may lead to RAM overflow)
+  --custom CUSTOM       Custom yara ruleset dir, f.e. signature-custom/yara/name (default: signature-
+                        base/yara)
 ```
 
 ### Client
