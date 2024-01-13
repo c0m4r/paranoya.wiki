@@ -2,6 +2,7 @@ For older systems, which can't handle modern tools, you can use chroot to deploy
 
 * [Chroot using Void Linux rootfs](#Chroot-using-Void-Linux-rootfs)
 * [Chroot using Arch Linux bootstrap](#Chroot-using-Arch-Linux-bootstrap)
+* [Chroot using Alpine Linux mini root filesystem](#Chroot-using-Alpine-Linux-mini-root-filesystem)
 
 ## Chroot using Void Linux rootfs
 
@@ -121,4 +122,57 @@ sudo umount -l root.x86_64/dev
 sudo umount -l root.x86_64/proc
 sudo umount root.x86_64
 rm -d root.x86_64/dev && rm -d root.x86_64/proc && sudo rm -rv root.x86_64
+```
+
+## Chroot using Alpine Linux mini root filesystem
+
+Get mini root filesystem from [Alpine website](https://www.alpinelinux.org/downloads/).
+
+```bash
+mkdir alpine
+cd alpine
+wget https://dl-cdn.alpinelinux.org/alpine/v3.19/releases/x86_64/alpine-minirootfs-3.19.0-x86_64.tar.gz
+tar -xvf alpine-minirootfs-3.19.0-x86_64.tar.gz
+rm alpine-minirootfs-3.19.0-x86_64.tar.gz
+cd ..
+sudo mount -t proc none alpine/proc
+sudo mount -o bind /dev alpine/dev
+cp /etc/resolv.conf alpine/etc/
+sudo chroot alpine /bin/sh
+apk update
+apk add bash gcc git linux-headers musl-dev openssl-dev python3 python3-dev py3-pip
+apk add shadow
+usermod -s /bin/bash root
+bash
+cd opt
+git clone https://github.com/c0m4r/Loki-daemonized.git
+cd Loki-daemonized
+./deploy.sh
+./loki.py -p ./test
+mkdir scan
+exit
+```
+
+Now mount a directory you want to scan, f.e. a /home directory.
+
+```bash
+sudo mount -o bind /home alpine/opt/Loki-daemonized/scan
+sudo chroot alpine /bin/sh
+```
+
+Back in the chroot you should be able to scan the directory now
+
+```bash
+cd opt/Loki-daemonized
+./loki.py -p scan
+exit
+```
+
+Cleanup:
+
+```bash
+sudo umount alpine/opt/Loki-daemonized/scan
+sudo umount -l alpine/dev
+sudo umount -l alpine/proc
+rm -d alpine/dev && rm -d alpine/proc && sudo rm -rv alpine
 ```
