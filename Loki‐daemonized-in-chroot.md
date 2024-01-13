@@ -47,13 +47,16 @@ Back in the chroot you should be able to scan the directory now
 ```bash
 cd opt/Loki-daemonized
 ./loki.py --noprocscan --nolog --intense --force -p scan
+exit
 ```
 
 Cleanup:
 
 ```bash
-umount -l void
-rm -r void
+sudo umount void/opt/Loki-daemonized/scan
+sudo umount -l void/dev
+sudo umount -l void/proc
+rm void/dev && rm void/proc && rm -r void
 ```
 
 ## Chroot using Arch Linux bootstrap
