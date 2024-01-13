@@ -156,6 +156,7 @@ cd Loki-daemonized
 ./loki.py -p ./test
 mkdir scan
 exit
+exit
 ```
 
 Now mount a directory you want to scan, f.e. a /home directory.
