@@ -56,7 +56,7 @@ Cleanup:
 sudo umount void/opt/Loki-daemonized/scan
 sudo umount -l void/dev
 sudo umount -l void/proc
-rm void/dev && rm void/proc && rm -r void
+rm -d void/dev && rm -d void/proc && rm -r void
 ```
 
 ## Chroot using Arch Linux bootstrap
