@@ -139,6 +139,11 @@ sudo mount -t proc none alpine/proc
 sudo mount -o bind /dev alpine/dev
 cp /etc/resolv.conf alpine/etc/
 sudo chroot alpine /bin/sh
+```
+
+Inside chroot:
+
+```bash
 apk update
 apk add bash gcc git linux-headers musl-dev openssl-dev python3 python3-dev py3-pip
 apk add shadow
