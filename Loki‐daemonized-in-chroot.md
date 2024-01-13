@@ -81,8 +81,9 @@ Inside chroot:
 ```bash
 pacman-key --init
 pacman-key --populate
-grep Server /etc/pacman.d/mirrorlist | head -n 1 | sed 's/\#//g;' > /etc/pacman.d/mirrorlist.tmp
-mv /etc/pacman.d/mirrorlist.tmp /etc/pacman.d/mirrorlist
+echo 'Server = https://geo.mirror.pkgbuild.com/$repo/os/$arch' > /etc/pacman.d/mirrorlist
+echo 'Server = http://mirror.rackspace.com/archlinux/$repo/os/$arch' >> /etc/pacman.d/mirrorlist
+echo 'Server = https://mirror.rackspace.com/archlinux/$repo/os/$arch' >> /etc/pacman.d/mirrorlist
 pacman -Syyu --noconfirm
 pacman -S bash gcc git python3 python-devtools python-pip --noconfirm
 cd /opt
