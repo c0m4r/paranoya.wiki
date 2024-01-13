@@ -7,7 +7,7 @@ For older systems, which can't handle modern tools, you can use chroot to deploy
 
 In this example I use Void Linux as a "guest" OS. This was tested on Ubuntu 14, but should work for any distro.
 
-First create a directory, in which we are going to deploy a chroot. Download Void rootfs and unpack it inside the directory, then mount /dev and proc, copy resolv.conf and chroot into the Linux Void.
+First create a directory, in which we are going to deploy a chroot. Download [Void rootfs](https://voidlinux.org/download/) and unpack it inside the directory, then mount /dev and proc, copy resolv.conf and chroot into the Linux Void.
 
 ```bash
 mkdir void
@@ -64,7 +64,7 @@ rm -d void/dev && rm -d void/proc && sudo rm -rv void
 
 ## Chroot using Arch Linux bootstrap
 
-Get bootstrap tarball from one of the mirrors listed at https://archlinux.org/download/
+Get bootstrap tarball from one of the [mirrors](https://archlinux.org/download/).
 
 ```bash
 mkdir arch
