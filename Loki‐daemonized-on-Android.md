@@ -29,7 +29,7 @@ For example `-p ~/storage` won't work, but `-p ~/storage/shared/` will.
 For example to scan downloads:
 
 ```
-bin/python3 loki.py --nolog --intense --force -p ~/storage/downloads/
+./loki.py --nolog --intense --force -p ~/storage/downloads/
 ```
 
 ## Screenshots
