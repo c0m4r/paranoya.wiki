@@ -115,5 +115,6 @@ Cleanup:
 sudo umount root.x86_64/opt/Loki-daemonized/scan
 sudo umount -l root.x86_64/dev
 sudo umount -l root.x86_64/proc
-rm -d root.x86_64/dev && rm -d root.x86_64/proc && sudo umount root.x86_64 && sudo rm -rv root.x86_64
+sudo umount root.x86_64
+rm -d root.x86_64/dev && rm -d root.x86_64/proc && sudo rm -rv root.x86_64
 ```
