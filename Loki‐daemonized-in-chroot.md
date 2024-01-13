@@ -178,5 +178,5 @@ Cleanup:
 sudo umount alpine/opt/Loki-daemonized/scan
 sudo umount -l alpine/dev
 sudo umount -l alpine/proc
-rm -d alpine/dev && rm -d alpine/proc && sudo rm -rv alpine
+rm -df alpine/dev && rm -df alpine/proc && sudo rm -rv alpine
 ```
