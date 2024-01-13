@@ -1,4 +1,7 @@
-For older systems, apart from docker or flatpak, you can use chroot to deploy Loki-daemonized.
+For older systems, which can't handle modern tools, you can use chroot to deploy Loki-daemonized.
+
+* [Chroot using Void Linux rootfs](#Chroot-using-Void-Linux-rootfs)
+* [Chroot using Arch Linux bootstrap](#Chroot-using-Arch-Linux-bootstrap)
 
 ## Chroot using Void Linux rootfs
 
