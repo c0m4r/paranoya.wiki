@@ -33,7 +33,7 @@ cd /opt
 git clone https://github.com/c0m4r/Loki-daemonized.git
 cd Loki-daemonized
 ./deploy.sh
-./loki.py --nolog --intense --force -p ./test # just to test if it works
+./loki.py -p ./test
 mkdir scan
 exit
 ```
@@ -49,7 +49,7 @@ Back in the chroot you should be able to scan the directory now
 
 ```bash
 cd opt/Loki-daemonized
-./loki.py --noprocscan --nolog --intense --force -p scan
+./loki.py -p scan
 exit
 ```
 
@@ -110,6 +110,7 @@ Back in the chroot you should be able to scan the directory now
 ```bash
 cd opt/Loki-daemonized
 ./loki.py -p scan
+exit
 ```
 
 Cleanup:
