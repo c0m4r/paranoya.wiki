@@ -1,5 +1,7 @@
 For older systems, which can't handle modern tools, you can use chroot to deploy Loki-daemonized.
 
+You can use the [helper script](https://github.com/c0m4r/Loki-daemonized/blob/main/addons/chroot/chroot.sh) or RTFM (Read This Fabulous Manual):
+
 * [Chroot using Void Linux rootfs](#Chroot-using-Void-Linux-rootfs)
 * [Chroot using Arch Linux bootstrap](#Chroot-using-Arch-Linux-bootstrap)
 * [Chroot using Alpine Linux mini root filesystem](#Chroot-using-Alpine-Linux-mini-root-filesystem)
