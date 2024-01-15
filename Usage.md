@@ -13,9 +13,9 @@ usage: loki.py [-h] [-p path] [-s kilobyte] [-l LOGFILE] [-a alert-level] [-w wa
                [--listen-port LISTEN_PORT] [--auth AUTH] [--disable-yara-files DISABLE_YARA_FILES]
                [--alldrives] [--printall] [--allreasons] [--noprocscan] [--nofilescan] [--scriptanalysis]
                [--rootkit] [--noindicator] [--dontwait] [--intense] [--csv] [--silent] [--nolog]
-               [--update] [--debug] [--maxworkingset MAXWORKINGSET] [--logfolder log-folder]
-               [--python PYTHON] [--nolisten] [--excludeprocess EXCLUDEPROCESS] [--force] [--version]
-               [--progress] [--followlinks] [--custom CUSTOM]
+               [--debug] [--maxworkingset MAXWORKINGSET] [--logfolder log-folder] [--python PYTHON]
+               [--nolisten] [--excludeprocess EXCLUDEPROCESS] [--force] [--version] [--progress]
+               [--followlinks] [--custom CUSTOM]
 
 Loki - Simple IOC Scanner
 
@@ -49,7 +49,6 @@ options:
   --csv                 Write CSV log format to STDOUT (machine processing)
   --silent              Only print warnings or alerts
   --nolog               Don't write a local log file
-  --update              Update the signatures from the "signature-base" sub repository
   --debug               Debug output
   --maxworkingset MAXWORKINGSET
                         Maximum working set size of processes to scan (in MB, default 100 MB)
