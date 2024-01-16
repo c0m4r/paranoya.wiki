@@ -1,14 +1,14 @@
 ## Usage
 
-* [Loki (daemonized)](#Loki-daemonized)
+* [paranoya](#paranoya)
 * [Client](#Client)
 * [Upgrader](#Upgrader)
 * [Build](#Build)
 
-### Loki (daemonized)
+### paranoya
 
 ```
-usage: loki.py [-h] [-p path] [-s kilobyte] [-l LOGFILE] [-a alert-level] [-w warning-level]
+usage: paranoya.py [-h] [-p path] [-s kilobyte] [-l LOGFILE] [-a alert-level] [-w warning-level]
                [-n notice-level] [-d] [--pidfile PIDFILE] [--listen-host LISTEN_HOST]
                [--listen-port LISTEN_PORT] [--auth AUTH] [--disable-yara-files DISABLE_YARA_FILES]
                [--alldrives] [--printall] [--allreasons] [--noprocscan] [--nofilescan] [--scriptanalysis]
@@ -17,7 +17,7 @@ usage: loki.py [-h] [-p path] [-s kilobyte] [-l LOGFILE] [-a alert-level] [-w wa
                [--nolisten] [--excludeprocess EXCLUDEPROCESS] [--force] [--version] [--progress]
                [--followlinks] [--custom CUSTOM]
 
-Loki - Simple IOC Scanner
+paranoya - Simple IOC Scanner
 
 options:
   -h, --help            show this help message and exit
@@ -28,7 +28,7 @@ options:
   -w warning-level      Warning score
   -n notice-level       Notice score
   -d                    Run as a daemon
-  --pidfile PIDFILE     Pid file path (default: loki.pid)
+  --pidfile PIDFILE     Pid file path (default: paranoya.pid)
   --listen-host LISTEN_HOST
                         Listen host for daemon mode (default: localhost)
   --listen-port LISTEN_PORT
@@ -58,11 +58,11 @@ options:
   --nolisten            Dot not show listening connections
   --excludeprocess EXCLUDEPROCESS
                         Specify an executable name to exclude from scans, can be used multiple times
-  --force               Force the scan on a certain folder (even if excluded with hard exclude in LOKI's
-                        code
-  --version             Shows welcome text and version of loki, then exit
+  --force               Force the scan on a certain folder (even if excluded with hard exclude in 
+                        paranoya's code
+  --version             Shows welcome text and version of paranoya, then exit
   --progress            Show a progress bar (experimental)
-  --followlinks         Force Loki to follow symlinks (be aware: may lead to RAM overflow)
+  --followlinks         Force paranoya to follow symlinks (be aware: may lead to RAM overflow)
   --custom CUSTOM       Custom yara ruleset dir, f.e. signature-custom/yara/name (default: signature-
                         base/yara)
 ```
@@ -72,7 +72,7 @@ options:
 ```
 usage: client.py [-h] [-p PATH] [--host HOST] [--port PORT] [--auth AUTHKEY] [--check]
 
-Loki - Client
+paranoya client
 
 options:
   -h, --help      show this help message and exit
@@ -88,7 +88,7 @@ options:
 ```
 usage: upgrader.py [-h] [--sigsonly] [--progonly] [--debug] [--force]
 
-Loki - Upgrader
+paranoya upgrader
 
 options:
   -h, --help  show this help message and exit
