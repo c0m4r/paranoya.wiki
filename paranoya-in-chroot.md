@@ -1,6 +1,6 @@
-For older systems, which can't handle modern tools, you can use chroot to deploy Loki-daemonized.
+For older systems, which can't handle modern tools, you can use chroot to deploy paranoya.
 
-You can use the [helper script](https://github.com/c0m4r/Loki-daemonized/blob/main/addons/chroot/chroot.sh) or RTFM (Read This Fabulous Manual):
+You can use the [helper script](https://github.com/c0m4r/paranoya/blob/main/addons/chroot/chroot.sh) or RTFM (Read This Fabulous Manual):
 
 * [Chroot using Void Linux rootfs](#Chroot-using-Void-Linux-rootfs)
 * [Chroot using Arch Linux bootstrap](#Chroot-using-Arch-Linux-bootstrap)
@@ -33,10 +33,10 @@ xbps-install -Suy
 xbps-install -Suy bash curl git python3 python3-devel python3-pip openssl-devel gcc wget
 xbps-reconfigure -fa
 cd /opt
-git clone https://github.com/c0m4r/Loki-daemonized.git
-cd Loki-daemonized
+git clone https://github.com/c0m4r/paranoya.git
+cd paranoya
 ./deploy.sh
-./loki.py -p ./test
+./paranoya.py -p ./test
 mkdir scan
 exit
 ```
@@ -44,22 +44,22 @@ exit
 Now mount a directory you want to scan, f.e. a /home directory.
 
 ```bash
-sudo mount -o bind /home void/opt/Loki-daemonized/scan
+sudo mount -o bind /home void/opt/paranoya/scan
 sudo chroot void
 ```
 
 Back in the chroot you should be able to scan the directory now
 
 ```bash
-cd opt/Loki-daemonized
-./loki.py -p scan
+cd opt/paranoya
+./paranoya.py -p scan
 exit
 ```
 
 Cleanup:
 
 ```bash
-sudo umount void/opt/Loki-daemonized/scan
+sudo umount void/opt/paranoya/scan
 sudo umount -l void/dev
 sudo umount -l void/proc
 rm -df void/dev && rm -df void/proc && sudo rm -rv void
@@ -93,10 +93,10 @@ echo 'Server = https://mirror.rackspace.com/archlinux/$repo/os/$arch' >> /etc/pa
 pacman -Syyu --noconfirm
 pacman -S bash gcc git python3 python-devtools python-pip --noconfirm
 cd /opt
-git clone https://github.com/c0m4r/Loki-daemonized.git
-cd Loki-daemonized
+git clone https://github.com/c0m4r/paranoya.git
+cd paranoya
 ./deploy.sh
-./loki.py -p ./test
+./paranoya.py -p ./test
 mkdir scan
 exit
 ```
@@ -104,22 +104,22 @@ exit
 Now mount a directory you want to scan, f.e. a /home directory.
 
 ```bash
-sudo mount -o bind /home root.x86_64/opt/Loki-daemonized/scan
+sudo mount -o bind /home root.x86_64/opt/paranoya/scan
 sudo chroot root.x86_64
 ```
 
 Back in the chroot you should be able to scan the directory now
 
 ```bash
-cd opt/Loki-daemonized
-./loki.py -p scan
+cd opt/paranoya
+./paranoya.py -p scan
 exit
 ```
 
 Cleanup:
 
 ```bash
-sudo umount root.x86_64/opt/Loki-daemonized/scan
+sudo umount root.x86_64/opt/paranoya/scan
 sudo umount -l root.x86_64/dev
 sudo umount -l root.x86_64/proc
 sudo umount root.x86_64
@@ -151,10 +151,10 @@ apk add bash gcc git linux-headers musl-dev openssl-dev python3 python3-dev py3-
 apk add shadow
 usermod -s /bin/bash root
 cd opt
-git clone https://github.com/c0m4r/Loki-daemonized.git
-cd Loki-daemonized
+git clone https://github.com/c0m4r/paranoya.git
+cd paranoya
 ./deploy.sh
-./loki.py -p ./test
+./paranoya.py -p ./test
 mkdir scan
 exit
 ```
@@ -162,22 +162,22 @@ exit
 Now mount a directory you want to scan, f.e. a /home directory.
 
 ```bash
-sudo mount -o bind /home alpine/opt/Loki-daemonized/scan
+sudo mount -o bind /home alpine/opt/paranoya/scan
 sudo chroot alpine /bin/sh
 ```
 
 Back in the chroot you should be able to scan the directory now
 
 ```bash
-cd opt/Loki-daemonized
-./loki.py -p scan
+cd opt/paranoya
+./paranoya.py -p scan
 exit
 ```
 
 Cleanup:
 
 ```bash
-sudo umount alpine/opt/Loki-daemonized/scan
+sudo umount alpine/opt/paranoya/scan
 sudo umount -l alpine/dev
 sudo umount -l alpine/proc
 rm -df alpine/dev && rm -df alpine/proc && sudo rm -rv alpine
