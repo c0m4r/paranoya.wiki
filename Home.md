@@ -2,3 +2,4 @@
 * [Usage](https://github.com/c0m4r/paranoya/wiki/Usage)
 * [paranoya in chroot](https://github.com/c0m4r/paranoya/wiki/paranoya-in-chroot)
 * [paranoya on Android](https://github.com/c0m4r/paranoya/wiki/paranoya-on-Android)
+* [paranoya on FreeBSD](https://github.com/c0m4r/paranoya/wiki/paranoya-on-FreeBSD)
