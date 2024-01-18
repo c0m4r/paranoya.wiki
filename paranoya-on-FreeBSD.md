@@ -16,4 +16,4 @@ cd paranoya
 
 ## Known issues
 
-* process scan will output errors regarding /proc/<pid>/maps
+* process scan will output errors regarding /proc/\<pid\>/maps
